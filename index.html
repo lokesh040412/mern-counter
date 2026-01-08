@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All-in-One JS App</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    .dark {
+      background: #121212;
+      color: white;
+    }
+
+    section {
+      background: white;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+    }
+
+    .dark section {
+      background: #1e1e1e;
+    }
+
+    button {
+      padding: 6px 10px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 6px;
+      margin: 6px 0;
+    }
+  </style>
+</head>
+
+<body id="body">
+  <h1>All-in-One HTML CSS JS App</h1>
+
+  <!-- Counter App -->
+  <section>
+    <h2>Counter App</h2>
+    <button onclick="count--, updateCount()">-</button>
+    <span id="count">0</span>
+    <button onclick="count++, updateCount()">+</button>
+  </section>
+
+  <!-- Button Color Changer -->
+  <section>
+    <h2>Button Color Changer</h2>
+    <button id="colorBtn" onclick="changeColor()">Change Color</button>
+  </section>
+
+  <!-- Simple Text Display -->
+  <section>
+    <h2>Simple Text Display</h2>
+    <p>Hello, this is a simple text display!</p>
+  </section>
+
+  <!-- Show / Hide Text -->
+  <section>
+    <h2>Show / Hide Text</h2>
+    <button onclick="toggleText()">Show / Hide</button>
+    <p id="hideText">This text can be hidden</p>
+  </section>
+
+  <!-- Click Tracker -->
+  <section>
+    <h2>Click Tracker</h2>
+    <button onclick="trackClick()">Click Me</button>
+    <p>Total Clicks: <span id="clicks">0</span></p>
+  </section>
+
+  <!-- Theme Toggle -->
+  <section>
+    <h2>Theme Toggle</h2>
+    <button onclick="toggleTheme()">Toggle Dark / Light</button>
+  </section>
+
+  <!-- Character Counter -->
+  <section>
+    <h2>Character Counter</h2>
+    <textarea onkeyup="countChar(this)"></textarea>
+    <p>Characters: <span id="charCount">0</span></p>
+  </section>
+
+  <!-- Login UI -->
+  <section>
+    <h2>Login UI</h2>
+    <input type="text" id="user" placeholder="Username">
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="loginMsg"></p>
+  </section>
+
+  <!-- Todo App -->
+  <section>
+    <h2>Todo App</h2>
+    <input type="text" id="todoInput" placeholder="Enter todo">
+    <button onclick="addTodo()">Add</button>
+    <ul id="todoList"></ul>
+  </section>
+
+  <script>
+    // Counter
+    let count = 0;
+    function updateCount() {
+      document.getElementById("count").innerText = count;
+    }
+
+    // Button Color Changer
+    function changeColor() {
+      const btn = document.getElementById("colorBtn");
+      btn.style.background =
+        btn.style.background === "green" ? "blue" : "green";
+    }
+
+    // Show / Hide Text
+    function toggleText() {
+      const text = document.getElementById("hideText");
+      text.style.display =
+        text.style.display === "none" ? "block" : "none";
+    }
+
+    // Click Tracker
+    let clickCount = 0;
+    function trackClick() {
+      clickCount++;
+      document.getElementById("clicks").innerText = clickCount;
+    }
+
+    // Theme Toggle
+    function toggleTheme() {
+      document.getElementById("body").classList.toggle("dark");
+    }
+
+    // Character Counter
+    function countChar(el) {
+      document.getElementById("charCount").innerText = el.value.length;
+    }
+
+    // Login UI
+    function login() {
+      const user = document.getElementById("user").value;
+      const pass = document.getElementById("pass").value;
+      document.getElementById("loginMsg").innerText =
+        user && pass ? "Login Successful" : "Invalid Credentials";
+    }
+
+    // Todo App
+    function addTodo() {
+      const input = document.getElementById("todoInput");
+      if (input.value !== "") {
+        const li = document.createElement("li");
+        li.innerText = input.value;
+        document.getElementById("todoList").appendChild(li);
+        input.value = "";
+      }
+    }
+  </script>
+</body>
+</html>
